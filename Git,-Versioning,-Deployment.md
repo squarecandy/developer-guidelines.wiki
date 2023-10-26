@@ -25,10 +25,14 @@ For projects with only one primary developer working on it at a time, new develo
 
 As we assign version numbers to our software, we follow [the Semantic Versioning pattern](http://semver.org/), wherein each version follows a MAJOR.MINOR.PATCH scheme:
 
-* **MAJOR** versions are incremented when breaking changes are introduced, such as functionality being removed or otherwise major changes to the codebase. As a rule of thumb, major versions should not happen more than once per year. For smaller projects it is possible we may never need to introduce a major version upgrade. _Example: v1.8.3 >> v2.0.0_
-* **MINOR** versions are incremented when new functionality is added in a backwards-compatible manner. _Example: v1.8.3 >> v1.9.0_
-* **PATCH** versions are incremented for backwards-compatible bugfixes. _Example: v1.8.3 >> v1.8.4_
-* **DEV** versions are incremented before every push to the develop branch. _Example: v1.8.3 >> v1.8.4-dev.0_
+* **MAJOR** versions are incremented when breaking changes are introduced, such as functionality being removed or otherwise major changes to the codebase. As a rule of thumb, major versions should not happen more than once per year. For smaller projects it is possible we may never need to introduce a major version upgrade.  
+Example: v1.8.3 >> v2.0.0
+* **MINOR** versions are incremented when new functionality is added in a backwards-compatible manner.  
+Example: v1.8.3 >> v1.9.0
+* **PATCH** versions are incremented for backwards-compatible bugfixes.  
+Example: v1.8.3 >> v1.8.4
+* **DEV** versions are incremented before every push to the develop branch.  
+Example: v1.8.3 >> v1.8.4-dev.0
 
 ## Deployment Guidelines
 
