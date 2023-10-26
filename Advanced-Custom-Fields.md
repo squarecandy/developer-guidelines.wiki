@@ -1,5 +1,3 @@
-# Advanced Custom Fields
-
 Almost all Square Candy WordPress projects rely heavily on [Advanced Custom Fields Pro](https://advancedcustomfields.com) version >= 5.
 
 Below are some notes on standard procedures and unusual ways we leverage this powerful plugin.
