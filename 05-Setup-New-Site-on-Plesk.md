@@ -46,7 +46,7 @@
 * [EWWW (Image Optimization and CDN)](https://github.com/squarecandy/developer-guidelines/wiki/05.1-EWWW-Image-Optimizer)
 * [AWS: SES (Transactional Email)](https://github.com/squarecandy/developer-guidelines/wiki/05.2-AWS-%E2%80%90-SES-&-S3#aws-ses-transactional-email)
 * [AWS: S3 (Backup)](https://github.com/squarecandy/developer-guidelines/wiki/05.2-AWS-%E2%80%90-SES-&-S3#aws-s3-backup)
-* Fathom (Analytics)
+* [Fathom (Analytics)](https://github.com/squarecandy/developer-guidelines/wiki/05.4-Fathom-Analytics)
 * Cloudflare (DNS, Security, ProxyServer)
 * Google Search Console
 * SearchWP
