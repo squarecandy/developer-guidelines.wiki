@@ -50,3 +50,4 @@
 * Cloudflare (DNS, Security, ProxyServer)
 * Google Search Console
 * SearchWP
+* SEOPress
