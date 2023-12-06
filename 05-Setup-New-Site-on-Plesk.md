@@ -28,6 +28,32 @@
   * Turn off wp-cron takeover default setting (only runs every 30 minutes!)
   * Setup SSL Cert: free Let's Encrypt. Both www and non-www is needed for production sites. www is not needed for staging sites. 
 
+## Custom Cron Setup
+
+In the WP Toolkit interface in Plesk
+
+  * First, go to the settings icon under cron takeover and turn OFF "Create a replacement task when takeover is initiated"
+  * Next, turn ON the "Take over wp-cron.php" toggle
+  * Must be done in this order so the not-so-useful default cronjob is not added
+
+From the Subscription home for the site go to Scheduled Tasks (upper right)
+
+Enter one cron task for the production site (might as well set this up now even if it won't do anything yet)
+
+* Add Task
+* Run a Command
+* `cd ~/httpdocs && /usr/local/bin/wp cron event run --due-now`  
+* Run: Cron Style
+* `*/3 * * * *`
+
+Then repeat for the staging site:
+
+* Add Task
+* Run a Command
+* `cd ~/staging.example.com && /usr/local/bin/wp cron event run --due-now`  
+* Run: Cron Style
+* `*/5 * * * *`
+
 ## First Login
 * Login using the initial admin user you created.  (or use the "Login" button from Plesk)
 * Address anything unusual before proceeding
