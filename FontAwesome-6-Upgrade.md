@@ -25,8 +25,8 @@ Searching for "fa-" within the theme code is a good way to identify the spots th
 Things that are more standard usage like `<button><i class="fa fa-youtube"></i> YouTube</button>` should work fine. More unusual uses like `<button class="fa fa-youtube"><span>YouTube</span></button>` will likely need both minor markup and CSS edits.
 
 Anything implemented with `font-family: FontAwesome` and unicode chars like `content: "\f10d";` will definitely need to be manually upgraded. Consider using inline SVG code in cases where it's hard to modify the markup:
-https://stackoverflow.com/a/21626701/947370
-https://fontawesome.com/icons
-https://www.base64encode.org/
-Example:
-https://github.com/squarecandy/squarecandy-davidtlittle/commit/e3c92ffff811fee2b9939d012a1e71b7e54eee53
+* https://stackoverflow.com/a/21626701/947370  
+* https://fontawesome.com/icons  
+* https://www.base64encode.org/  
+Example:  
+* https://github.com/squarecandy/squarecandy-davidtlittle/commit/e3c92ffff811fee2b9939d012a1e71b7e54eee53  
