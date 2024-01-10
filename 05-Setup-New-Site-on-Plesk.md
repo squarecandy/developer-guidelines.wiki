@@ -2,7 +2,7 @@
 
 * Login to Plesk
 * For TOD Projects, be sure to make the "Subscriber" be Alicia Pritt, Theory One Design - so their reseller level user has access.
-  (to do this, click Resellers in the sidebar, then click "log in as reseller" beside Alicia Pritt before creating the subscription).
+  (to do this, click Resellers in the sidebar, then click "log in as reseller" beside Alicia Pritt before creating the subscription. Switch back to the usual admin user after creating the subscription so you have access to all other settings.)
 * Go to Subscriptions > Add Subscription and choose "Blank Website"
 * Enter the eventual main domain name as the "Registered domain name" - even if we don't have access to it yet.
 * Important: Click "Additional subscription settings" and edit the system user (remove any additional characters Plesk added), usually to the domain without the suffix. (Seems like this can't be changed after creating the subscription)
