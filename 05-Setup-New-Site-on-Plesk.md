@@ -1,13 +1,19 @@
 ## Setup Plesk Subscription
 
 * Login to Plesk
-* Create the new plesk subscription using the eventual main domain name as the primary domain - even if we don't have access to it yet.
 * For TOD Projects, be sure to make the "Subscriber" be Alicia Pritt, Theory One Design - so their reseller level user has access.
+  (to do this, click Resellers in the sidebar, then click "log in as reseller" beside Alicia Pritt before creating the subscription).
+* Go to Subscriptions > Add Subscription and choose "Blank Website"
+* Enter the eventual main domain name as the "Registered domain name" - even if we don't have access to it yet.
+* Important: Click "Additional subscription settings" and edit the system user (remove any additional characters Plesk added), usually to the domain without the suffix. (Seems like this can't be changed after creating the subscription)
+
+* Set up the staging site: go to the newly created subscription page in Plesk, and click "Add Domain". Enter the staging url in "Registered domain name".
+
 * Ideally point staging.mynewsite.org to the server
 * If DNS access is not available yet, use staging.mynewsite.sqcdy.com for the staging site
 
 ## Install WordPress
-* Install WordPress via the Plesk WP Toolkit installer
+* Install WordPress via the Plesk WP Toolkit installer (Click "Wordpress" in the sidebar and then the "Install" button)
   * Be sure not to install in a subdirectory
   * Change the title to the client site's name
   * No plugin set
@@ -24,10 +30,11 @@
   * Proceed with the install
   * If it offers to install more plugins when it's done, say "no, thanks"
   * Go to Security > Security Measures and update everything. (Why is this not the default in Plesk!!!???)
+    (? Go to Security > Security Measures, check all boxes, and click "Secure", then select "All" and click "Secure" ?)
   * !!! Important: Turn off Search Engine Indexing for staging sites.
   * Turn off wp-cron takeover default setting (only runs every 30 minutes!)
   * Setup SSL Cert: free Let's Encrypt. Both www and non-www is needed for production sites. www is not needed for staging sites. 
-
+    (? may need to adjust the email address on this if it's a TOD site? should probably be support@squarecandy.net)
 ## Custom Cron Setup
 
 In the WP Toolkit interface in Plesk
