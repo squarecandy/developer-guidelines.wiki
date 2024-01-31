@@ -2,12 +2,12 @@
 
 All commits must follow the [Conventional Commits](https://www.conventionalcommits.org/) standard. The most basic way to use this is to just make sure your bugfix commit messages start with fix: and new features start with feat:. Here is a full list of prefixes:
 
-feat: A new feature
-fix: A bug fix
-ci: Changes to our CI configuration files and scripts ()
-docs: Documentation only changes
-refactor: A code change that neither fixes a bug nor adds a feature
-chore: An automated change, or a manual commit that only changes compiled css/js/map/etc files.
+* `feat:` A new feature
+* `fix:` A bug fix
+* `ci:` Changes to our CI configuration files and scripts ()
+* `docs:` Documentation only changes
+* `refactor:` A code change that neither fixes a bug nor adds a feature
+* `chore:` An automated change, or a manual commit that only changes compiled css/js/map/etc files.
 
 Using Conventional Commits properly will result in a useful automatically generated change log that shows the new features and bugfixes in an organized way, but doesn’t become poluted with commit messages from documentation updates, CI changes, cleanup tasks and release info that does not belong in a change log.
 
