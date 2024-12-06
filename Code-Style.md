@@ -2,7 +2,9 @@ The following suggestions all improve code that will technically pass WP coding 
 Used all together, these can substantially reduce the deepest tab level and generally make for more readable and maintainable code.
 
 
-## Left align all if else statements in the same way at the start and end.
+## Left align if statements
+
+Left align all if else statements in the same way at the start and end. This applies to `foreach`, and so on too.
 
 **No:**
 ```
@@ -13,7 +15,7 @@ Used all together, these can substantially reduce the deepest tab level and gene
 	endif;
 ```
 
-**Yes** - even if the extra php tags at the end seem redundant:
+**Yes** - even if the extra php tags at the end seem excessive:
 ```
 	<?php if ( $example ) : ?>
 		<p>Example!</p>
@@ -52,7 +54,9 @@ function squarecandy_existing_wp_hook( $id ) {
     // our custom code starts 1 tab in.
 ```
 
-## Use negative conditions to bail out early instead of wrapping entire functions in an if statement
+## Return early instead of wrapping
+
+Use negative conditions to bail out early instead of wrapping entire functions in an if statement.
 
 **No:**
 ```
@@ -79,7 +83,8 @@ function squarecandy_sample_function( $bloop ) {
 
 ## Closing Tag Comments
 
-Use comments to keep track of closing tags in very long nested code situations - both HTML and PHP
+Use comments to keep track of closing tags in very long nested code situations - both HTML and PHP.
+Implement this anytime the closing tag is more than 20 lines away from the opening. 
 
 **No:**
 (Technically passing, but hard to keep track of closing divs and ifs)
@@ -94,7 +99,7 @@ function squarecandy_sample_function( $bloop ) {
 				<?php if ( $beep ) : ?>
 					<p>Even more content</p>
 				<?php endif; ?>
-				</div>Sample</div>
+				<div>Sample</div>
 			<?php endif; ?>
 			<?php // etc... very long php code here. ?>
 		</div>
@@ -115,7 +120,7 @@ function squarecandy_sample_function( $bloop ) {
 				<?php if ( $beep ) : ?>
 					<p>Even more content</p>
 				<?php endif; ?>
-				</div>Sample</div>
+				<div>Sample</div>
 			<?php endif; ?>
 			<?php // etc... very long php code here. ?>
 		</div> <!-- .bloop -->
