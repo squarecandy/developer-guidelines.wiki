@@ -99,20 +99,51 @@ sass: {
 Preload only fonts that will appear "above the fold" in most cases and provide the most visual advantage to have load quickly.
 
 ```
+<?php
 function squarecandy_childslug_fonts_preload() {
-
-	if ( ! empty( $fonts_to_preload ) && is_array( $fonts_to_preload ) ) :
-		foreach ( $fonts_to_preload as $fontslug ) {
-			if ( ! empty( $fonts[ $fontslug ] ) ) {
-				foreach ( $fonts[ $fontslug ] as $font ) {
-					echo '<link rel="preload" as="font" type="font/woff2" href="' . SQUARECANDY_URL . '/dist/fonts/' . $font . '">';
-				}
-			}
-		}
-	endif;
+	$fontfiles = array(
+		'examplefont_latin-regular.woff2',
+		'examplefont_latin-italic.woff2',
+		'examplefont_latin-ext-regular.woff2',
+		'examplefont_latin-ext-italic.woff2',
+	);
+	foreach ( $fontfiles as $font ) {
+		echo '<link rel="preload" as="font" type="font/woff2" href="' . CHILDSLUG_URL . '/dist/fonts/' . $font . '">';
+	}
 }
 add_action( 'wp_head', 'squarecandy_childslug_fonts_preload', 1 );
 // use priority 1 to get the code below <title> but above all scripts and css
 ```
 
+Enqueue all of the required fonts:
 
+```
+<?php
+function squarecandy_childslug_enqueue_fonts_first() {
+	wp_enqueue_style( 'squarecandy-fonts-examplefont', CHILDSLUG_URL . '/dist/css/fonts/examplefont.min.css', array(), CHILDSLUG_VERSION );
+}
+add_action( 'wp_enqueue_scripts', 'squarecandy_enqueue_fonts_first', -100 );
+// use large negative priority to force above all other CSS. 
+// you can use dependencies for other css in the same child theme, but we usually want the fonts loaded before all other themes and plugins too.
+```
+
+Use in CSS:
+
+```
+:root {
+	// Fonts
+	--sqcdy-font-examplefont: "Example Font", ui-sans-serif, system-ui, sans-serif;
+}
+
+.myelement {
+	font-family: var(--sqcdy-font-examplefont);
+}
+```
+
+Or even just use directly if you're only defining it on the body or for some custom project situations:
+
+```
+.myelement {
+	font-family: "Example Font", system-ui, sans-serif;
+}
+```
