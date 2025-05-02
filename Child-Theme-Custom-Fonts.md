@@ -133,17 +133,26 @@ Use in CSS:
 :root {
 	// Fonts
 	--sqcdy-font-examplefont: "Example Font", ui-sans-serif, system-ui, sans-serif;
+
+	// sets everything to use the selected font.
+	// more comprehensive than just adding the family to the body tag. 
+	--sqcdy-fonts-primary: var(--sqcdy-font-examplefont);
+
+	// optional: add more fonts to specific areas/components
+	--sqcdy-fonts-menus:
+	--sqcdy-fonts-submenus:
+	--sqcdy-fonts-headings:
+	--sqcdy-fonts-h2:
+	--sqcdy-fonts-h3:
+	--sqcdy-fonts-h4:
+	--sqcdy-fonts-site-title:
+	--sqcdy-fonts-tagline:
+	--sqcdy-fonts-blockquote:
+	--sqcdy-fonts-forms:
+	--sqcdy-fonts-buttons:
 }
 
 .myelement {
 	font-family: var(--sqcdy-font-examplefont);
-}
-```
-
-Or even just use directly if you're only defining it on the body or for some custom project situations:
-
-```
-.myelement {
-	font-family: "Example Font", system-ui, sans-serif;
 }
 ```
