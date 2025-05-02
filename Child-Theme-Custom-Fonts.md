@@ -50,6 +50,23 @@ Roboto Flex
 
 ### Variable Matrix
 
+Many Variable fonts combine the two types above - so need at least 4 font files just to get all weights, italics and full language support.
+
+Examples:  
+Crimson, Source Sans
+
+### Individual Fonts
+
+When a Variable version is not available for a font, static fonts still work fine. For a custom project you really want to just carefully select the weights, italics and language packs you need. Don't load every weight from 100 to 900 if the design only calls for 3 weights.
+
+Example:  
+Barlow (see barlow-subset.scss)
+
+All 9 weights of Barlow, times 2 for regular/italic, times 2 for latin/latin_ext = 36 woff2 files needed.  
+Times 3 if you need Condensed and SemiCondensed for all of those = 108 font files.  
+So that's going to be a huge performance hit compared to just loading what you need. Variable fonts are starting to look pretty good about now!
+
+
 
 
 
