@@ -4,7 +4,7 @@ Installing Custom Fonts on Child Theme:
 
 From 2025 on we pretty much only need `woff2` files. [Solid cross browser support for a long time now](https://caniuse.com/woff2).
 
-If `woff2` is not available, we `woff` and even `ttf` variable fonts will work fine. But there's no longer a need to install a long list of fallback formats.
+If `woff2` is not available, `woff` and even `ttf` variable fonts will work fine. But there's no longer a need to install a long list of fallback formats.
 
 In the case of purchased/licensed fonts you'll be supplied with the files if they let you host locally. Otherwise if you have to use typekit or typography.com or similar then these instructions don't apply - use the vendor's instructions instead.
 
@@ -66,11 +66,53 @@ All 9 weights of Barlow, times 2 for regular/italic, times 2 for latin/latin_ext
 Times 3 if you need Condensed and SemiCondensed for all of those = 108 font files.  
 So that's going to be a huge performance hit compared to just loading what you need. Variable fonts are starting to look pretty good about now!
 
+## 3) CSS file details
 
+For the most part you can follow the examples of the `@font-face` CSS provided by fontsource.org - but there are some details that need further attention:
 
+* I like using simple memorable font names. `Roboto` instead of `Roboto Flex Variable`, etc.
+* In order to avoid conflicts with user local fonts that might have the same name be sure `local("")` is the first item in `src`. This also helps head off issues when everyone working on the project has downloaded the required fonts so they can work on or view the design files.
+* Always use `font-display: swap;` (makes performance tests happy and is generally the best option)
+* Some variable fonts have super quirky things around italics. Example: Roboto Flex italics behaves very badly with the 'normal' and 'italic' keywords unless you add `font-style: oblique 0deg 30deg;` to the @font-face. 
+* Some variable fonts also support different widths. Add `font-stretch: 25% 151%;` with the range available if appropriate. Examples: Roboto Flex, Besley
 
+## 4) Prepare the files 
 
+* Place your font files in `/dist/fonts/`. Example: 
+    * `/dist/fonts/examplefont_latin-regular.woff2`
+    * `/dist/fonts/examplefont_latin-italic.woff2`
+    * `/dist/fonts/examplefont_latin-ext-regular.woff2`
+    * `/dist/fonts/examplefont_latin-ext-italic.woff2`
+* Let's start using individual SCSS files for each font family so we can easily port between projects. Place the SCSS in `/css/fonts`. Example: `/css/fonts/examplefont.scss`
+* Setup Grunt to process the font sass in `sass: dist: files:` in the config. Example:
+```
+sass: {
+	dist: {
+		files: {
+			'dist/css/main.min.css': 'css/main.scss',
+			'dist/css/examplefont.min.css': 'css/examplefont.scss', // <<< Add to your Grunt file
+```
+					
 
+## 5) Enqueue and Preload
 
+Preload only fonts that will appear "above the fold" in most cases and provide the most visual advantage to have load quickly.
+
+```
+function squarecandy_childslug_fonts_preload() {
+
+	if ( ! empty( $fonts_to_preload ) && is_array( $fonts_to_preload ) ) :
+		foreach ( $fonts_to_preload as $fontslug ) {
+			if ( ! empty( $fonts[ $fontslug ] ) ) {
+				foreach ( $fonts[ $fontslug ] as $font ) {
+					echo '<link rel="preload" as="font" type="font/woff2" href="' . SQUARECANDY_URL . '/dist/fonts/' . $font . '">';
+				}
+			}
+		}
+	endif;
+}
+add_action( 'wp_head', 'squarecandy_childslug_fonts_preload', 1 );
+// use priority 1 to get the code below <title> but above all scripts and css
+```
 
 
